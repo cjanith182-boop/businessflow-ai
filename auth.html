@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Account | BusinessFlow AI</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;font-family:system-ui,sans-serif;background:#FBF8F2;color:#2F2E2C;padding:24px}
+main{max-width:400px;margin:24px auto;background:#FFFDF9;border:1px solid #EFE3C6;border-radius:20px;padding:24px}
+a{color:inherit}
+label{display:block;margin-top:14px;font-weight:600;font-size:.9rem}
+input{width:100%;padding:13px;margin-top:4px;border:1px solid #D8CCAE;border-radius:10px;font-size:1rem;background:#fff;color:#2F2E2C}
+button{width:100%;margin-top:18px;padding:14px;border:0;border-radius:30px;font-weight:700;font-size:1rem;background:linear-gradient(135deg,#E6D3A3,#C6A766);color:#2F2E2C}
+button.plain{background:none;text-decoration:underline;font-weight:500}
+button:disabled{opacity:.6}
+#msg{min-height:1.4em;text-align:center}
+</style>
+</head>
+<body>
+<main>
+  <a href="index.html">← BusinessFlow AI</a>
+  <h1 id="title">Create account</h1>
+  <form id="form">
+    <div id="bizBox"><label for="biz">Business name</label><input id="biz" required></div>
+    <label for="email">Email</label><input id="email" type="email" autocomplete="email" required>
+    <label for="pass">Password (8+ characters)</label><input id="pass" type="password" minlength="8" autocomplete="new-password" required>
+    <button id="submit">Sign up</button>
+  </form>
+  <button class="plain" id="switch" type="button">I already have an account</button>
+  <div id="account" hidden>
+    <p id="welcome"></p>
+    <button id="logout" type="button">Log out</button>
+  </div>
+  <p id="msg" role="status"></p>
+</main>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script>
+<script>
+const db = supabase.createClient(
+  'https://plgmmxjpeipbcwcrwxra.supabase.co',
+  'sb_publishable_JFxhxOCusRnLr8_NGa9aBA_t7L9NtSV'
+);
+const $ = id => document.getElementById(id);
+let signup = true;
+
+function show(session) {
+  $('form').hidden = $('switch').hidden = !!session;
+  $('account').hidden = !session;
+  if (session) {
+    const name = session.user.user_metadata.business_name || session.user.email;
+    $('title').textContent = 'Your account';
+    $('welcome').textContent = 'Welcome, ' + name;
+  } else setMode();
+}
+
+function setMode() {
+  $('title').textContent = signup ? 'Create account' : 'Log in';
+  $('submit').textContent = signup ? 'Sign up' : 'Log in';
+  $('switch').textContent = signup ? 'I already have an account' : 'Create a new account';
+  $('bizBox').hidden = !signup;
+  $('biz').required = signup;
+}
+
+$('switch').onclick = () => { signup = !signup; $('msg').textContent = ''; setMode(); };
+$('logout').onclick = () => db.auth.signOut();
+
+$('form').onsubmit = async e => {
+  e.preventDefault();
+  $('submit').disabled = true;
+  $('msg').textContent = 'Please wait…';
+  const email = $('email').value.trim(), password = $('pass').value;
+  try {
+    const { data, error } = signup
+      ? await db.auth.signUp({ email, password, options: {
+          data: { business_name: $('biz').value.trim() },
+          emailRedirectTo: location.origin + location.pathname } })
+      : await db.auth.signInWithPassword({ email, password });
+    if (error) $('msg').textContent = error.message;
+    else $('msg').textContent = data.session ? '' : 'Check your email to confirm your account.';
+  } catch {
+    $('msg').textContent = 'Connection problem. Try again.';
+  }
+  $('submit').disabled = false;
+};
+
+db.auth.onAuthStateChange((event, session) => show(session));
+</script>
+</body>
+</html>

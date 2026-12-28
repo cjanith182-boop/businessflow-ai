@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>BusinessFlow AI | Intelligent Business Management Platform</title>
+<meta name="description" content="Manage customers, stock, orders and invoices in one place.">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500&family=Manrope:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--pearl:#FBF8F2;--white:#FFFDF9;--gold:#C6A766;--gold-soft:#EFE3C6;--ink:#2F2E2C;--muted:#69655E}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:Manrope,system-ui,sans-serif;background:var(--pearl);color:var(--ink);line-height:1.6}
+.wrap{max-width:1040px;margin:auto;padding:0 20px}
+a{color:inherit;text-decoration:none}
+a:focus-visible,.start:focus-visible{outline:3px solid var(--ink);outline-offset:3px}
+h1,h2{font-family:Fraunces,Georgia,serif;font-weight:500;line-height:1.15}
+nav{display:flex;justify-content:space-between;align-items:center;padding-top:18px;padding-bottom:18px}
+.logo{font-weight:700;font-size:1.05rem}
+.logo i{display:inline-block;width:12px;height:12px;margin-right:8px;border-radius:50% 0 50% 50%;background:var(--gold)}
+nav a.link{font-weight:600;font-size:.95rem}
+.hero{display:grid;gap:36px;padding-top:36px;padding-bottom:56px;align-items:center}
+h1{font-size:clamp(2.5rem,11vw,4rem)}
+.lead{color:var(--muted);margin:18px 0 26px;max-width:30em}
+.start{display:inline-block;font:700 1rem Manrope,sans-serif;color:var(--ink);background:linear-gradient(135deg,#E6D3A3,var(--gold));border:0;border-radius:40px;padding:15px 34px;cursor:pointer}
+#msg{margin-top:12px;font-size:.9rem;min-height:1.5em}
+.board{background:var(--white);border:1px solid var(--gold-soft);border-radius:22px;padding:22px;box-shadow:0 24px 50px -28px rgba(120,95,40,.45)}
+.board small{color:var(--muted)}
+.total{font-family:Fraunces,serif;font-size:2.4rem}
+.bars{display:flex;gap:8px;align-items:flex-end;height:90px;margin:12px 0 18px}
+.bars span{flex:1;background:var(--gold-soft);border-radius:6px 6px 0 0}
+.bars span:last-child{background:var(--gold)}
+.row{display:flex;justify-content:space-between;gap:12px;padding:11px 0;border-top:1px solid var(--gold-soft);font-size:.93rem}
+.features{background:var(--white);padding:52px 0}
+h2{font-size:1.9rem;margin-bottom:22px}
+.list{display:grid;gap:0 40px}
+.item{padding:18px 0;border-top:1px solid var(--gold-soft)}
+.item p{color:var(--muted)}
+footer{padding-top:28px;padding-bottom:28px;font-size:.9rem;color:var(--muted)}
+@media(min-width:800px){
+.hero{grid-template-columns:1.1fr .9fr;padding-top:64px;padding-bottom:88px}
+.list{grid-template-columns:1fr 1fr}
+}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<header>
+  <nav class="wrap">
+    <a class="logo" href="#"><i></i>BusinessFlow AI</a>
+    <a class="link" href="#features">Features</a>
+  </nav>
+</header>
+
+<main>
+  <section class="wrap hero">
+    <div>
+      <h1>Manage Smarter. Grow Faster.</h1>
+      <p class="lead">BusinessFlow AI brings your customers, stock, orders and invoices into one simple place, built for small and growing businesses.</p>
+      <a class="start" href="auth.html">Get Started</a>
+      
+    </div>
+    <div class="board" aria-label="Dashboard preview with sample data">
+      <small>Today’s sales (sample data)</small>
+      <div class="total">48,250</div>
+      <div class="bars" aria-hidden="true">
+        <span style="height:40%"></span><span style="height:58%"></span><span style="height:46%"></span><span style="height:70%"></span><span style="height:62%"></span><span style="height:82%"></span><span style="height:100%"></span>
+      </div>
+      <div class="row"><span>New orders</span><strong>18</strong></div>
+      <div class="row"><span>Low stock items</span><strong>4</strong></div>
+      <div class="row"><span>Unpaid invoices</span><strong>3</strong></div>
+    </div>
+  </section>
+
+  <section class="features" id="features">
+    <div class="wrap">
+      <h2>Your daily work, together</h2>
+      <div class="list">
+        <div class="item"><strong>Customers</strong><p>Keep contacts, history and follow-ups in order.</p></div>
+        <div class="item"><strong>Products and stock</strong><p>See what you have and what is running low.</p></div>
+        <div class="item"><strong>Orders and invoices</strong><p>Record sales and create invoices.</p></div>
+        <div class="item"><strong>Payments and reports</strong><p>Track who has paid and how sales are going.</p></div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="wrap">© 2026 BusinessFlow AI · Intelligent Business Management Platform</footer>
+
+</body>
+</html>
