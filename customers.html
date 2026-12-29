@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Customers | BusinessFlow AI</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;font-family:system-ui,sans-serif;background:#FBF8F2;color:#2F2E2C;padding:20px}
+main{max-width:640px;margin:auto}
+a{color:inherit}
+input,textarea{width:100%;padding:13px;margin-top:10px;border:1px solid #D8CCAE;border-radius:10px;font:1rem system-ui;background:#fff;color:#2F2E2C}
+button{padding:11px 18px;border:1px solid #C6A766;border-radius:30px;background:#FFFDF9;color:#2F2E2C;font-weight:700;margin:10px 8px 0 0}
+button.gold{background:linear-gradient(135deg,#E6D3A3,#C6A766)}
+.card{background:#FFFDF9;border:1px solid #EFE3C6;border-radius:16px;padding:16px;margin-top:12px;overflow-wrap:anywhere}
+.card p{margin:6px 0 0;color:#69655E;white-space:pre-line}
+</style>
+</head>
+<body>
+<main>
+  <a href="dashboard.html">← Dashboard</a>
+  <h1>Customers</h1>
+  <form class="card" id="form">
+    <strong id="formTitle">Add customer</strong>
+    <input id="name" placeholder="Name" aria-label="Name" required>
+    <input id="phone" type="tel" placeholder="Phone" aria-label="Phone">
+    <textarea id="notes" placeholder="Notes" aria-label="Notes"></textarea>
+    <button class="gold" id="save">Save</button>
+    <button type="button" id="cancel" hidden>Cancel</button>
+  </form>
+  <p id="msg" role="status">Loading…</p>
+  <input id="search" type="search" placeholder="Search name or phone" aria-label="Search">
+  <div id="list"></div>
+</main>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script>
+<script>
+const db = supabase.createClient(
+  'https://plgmmxjpeipbcwcrwxra.supabase.co',
+  'sb_publishable_JFxhxOCusRnLr8_NGa9aBA_t7L9NtSV'
+);
+const $ = id => document.getElementById(id);
+let businessId, rows = [], editing = null;
+
+function el(tag, text, parent) {
+  const e = document.createElement(tag);
+  e.textContent = text;
+  parent.append(e);
+  return e;
+}
+
+function reset() {
+  editing = null;
+  $('form').reset();
+  $('formTitle').textContent = 'Add customer';
+  $('cancel').hidden = true;
+}
+
+function render() {
+  const q = $('search').value.toLowerCase();
+  $('list').replaceChildren();
+  const found = rows.filter(c => (c.name + ' ' + (c.phone || '')).toLowerCase().includes(q));
+  if (!found.length) el('p', rows.length ? 'No match.' : 'No customers yet.', $('list'));
+  for (const c of found) {
+    const card = el('div', '', $('list'));
+    card.className = 'card';
+    el('strong', c.name, card);
+    if (c.phone) el('p', c.phone, card);
+    if (c.notes) el('p', c.notes, card);
+    el('button', 'Edit', card).onclick = () => {
+      editing = c.id;
+      $('name').value = c.name;
+      $('phone').value = c.phone || '';
+      $('notes').value = c.notes || '';
+      $('formTitle').textContent = 'Edit customer';
+      $('cancel').hidden = false;
+      $('form').scrollIntoView();
+    };
+    const del = el('button', 'Delete', card);
+    del.onclick = async () => {
+      if (!confirm('Delete ' + c.name + '?')) return;
+      const { error } = await db.from('customers').delete().eq('id', c.id);
+      if (error) { $('msg').textContent = 'Could not delete. Try again.'; return; }
+      if (editing === c.id) reset();
+      load();
+    };
+  }
+}
+
+async function load() {
+  const { data, error } = await db.from('customers').select('*').order('created_at', { ascending: false });
+  if (error) { $('msg').textContent = 'Could not load customers. Refresh the page.'; return; }
+  rows = data;
+  $('msg').textContent = rows.length + ' customer(s)';
+  render();
+}
+
+$('form').onsubmit = async e => {
+  e.preventDefault();
+  const item = { name: $('name').value.trim(), phone: $('phone').value.trim(), notes: $('notes').value.trim() };
+  if (!item.name || !businessId) return;
+  $('save').disabled = true;
+  const { error } = editing
+    ? await db.from('customers').update(item).eq('id', editing)
+    : await db.from('customers').insert({ ...item, business_id: businessId });
+  $('save').disabled = false;
+  if (error) { $('msg').textContent = 'Could not save. Try again.'; return; }
+  reset();
+  load();
+};
+$('cancel').onclick = reset;
+$('search').oninput = render;
+
+(async () => {
+  const { data: { session } } = await db.auth.getSession();
+  if (!session) return location.replace('auth.html');
+  const { data, error } = await db.from('businesses').select('id').single();
+  if (error) { $('msg').textContent = 'Could not load your business. Refresh the page.'; return; }
+  businessId = data.id;
+  load();
+})();
+</script>
+</body>
+</html>
