@@ -47,6 +47,7 @@ let signup = true;
 function show(session) {
   $('form').hidden = $('switch').hidden = !!session;
   $('account').hidden = !session;
+  if (session) { location.replace('dashboard.html'); return; }
   if (session) {
     const name = session.user.user_metadata.business_name || session.user.email;
     $('title').textContent = 'Your account';

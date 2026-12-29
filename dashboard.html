@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Dashboard | BusinessFlow AI</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;font-family:system-ui,sans-serif;background:#FBF8F2;color:#2F2E2C;padding:20px}
+main{max-width:720px;margin:auto}
+header{display:flex;justify-content:space-between;align-items:center;gap:12px}
+button{padding:10px 18px;border:1px solid #C6A766;border-radius:30px;background:#FFFDF9;color:#2F2E2C;font-weight:700}
+h1{margin:28px 0 4px;overflow-wrap:anywhere}
+.muted{color:#69655E;margin:0 0 22px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:12px}
+.card{background:#FFFDF9;border:1px solid #EFE3C6;border-radius:18px;padding:18px}
+.card small{display:block;margin-top:8px;color:#69655E}
+</style>
+</head>
+<body>
+<main>
+  <header><strong>BusinessFlow AI</strong><button id="logout" type="button">Log out</button></header>
+  <h1 id="biz">Loading…</h1>
+  <p class="muted" id="msg" role="status"></p>
+  <div class="grid">
+    <div class="card"><strong>Customers</strong><small>Coming next</small></div>
+    <div class="card"><strong>Products &amp; stock</strong><small>Coming soon</small></div>
+    <div class="card"><strong>Orders</strong><small>Coming soon</small></div>
+    <div class="card"><strong>Invoices</strong><small>Coming soon</small></div>
+  </div>
+</main>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script>
+<script>
+const db = supabase.createClient(
+  'https://plgmmxjpeipbcwcrwxra.supabase.co',
+  'sb_publishable_JFxhxOCusRnLr8_NGa9aBA_t7L9NtSV'
+);
+const $ = id => document.getElementById(id);
+const toLogin = () => location.replace('auth.html');
+
+$('logout').onclick = async () => { await db.auth.signOut(); toLogin(); };
+
+(async () => {
+  const { data: { session } } = await db.auth.getSession();
+  if (!session) return toLogin();
+  const { data, error } = await db.from('businesses').select('name').single();
+  $('biz').textContent = error ? 'Dashboard' : data.name;
+  $('msg').textContent = error ? 'Could not load your business. Refresh the page.' : session.user.email;
+})();
+</script>
+</body>
+</html>
