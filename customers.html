@@ -54,6 +54,143 @@ main{margin:0 auto}
 }
 @media print{aside.nav{display:none}body{padding:0}}
 </style>
+
+<style id="businessflow-premium-modern">
+:root{
+ --bf-bg:#F5F5F1;--bf-surface:#FFFFFF;--bf-ink:#202A35;--bf-muted:#77818B;
+ --bf-gold:#C5A46D;--bf-gold-soft:#E9DFC9;--bf-navy:#34485B;--bf-line:#E6E8E7;
+ --bf-shadow:0 12px 34px rgba(31,43,54,.055);--bf-radius:18px;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+ color:var(--bf-ink)!important;
+ background:linear-gradient(145deg,#F7F7F3 0%,#F1F2EF 58%,#F8F7F2 100%)!important;
+ font-family:Manrope,Inter,system-ui,-apple-system,sans-serif!important;
+}
+h1,h2,h3,.brand{color:var(--bf-ink)}
+h1{font-size:clamp(1.65rem,3vw,2.15rem)!important;letter-spacing:-.035em}
+h2{letter-spacing:-.02em}
+p.muted,.muted,small{color:var(--bf-muted)}
+a{transition:color .18s ease,background .18s ease}
+aside.nav{
+ z-index:20;position:sticky!important;top:0;left:auto!important;
+ display:flex!important;align-items:center;gap:5px!important;
+ width:calc(100% + 40px)!important;overflow-x:auto!important;
+ margin:-20px -20px 26px!important;padding:12px 16px!important;
+ border-radius:0 0 18px 18px!important;
+ background:linear-gradient(115deg,#202A35,#34485B)!important;
+ color:#F7F5EF!important;box-shadow:0 8px 24px rgba(25,36,47,.12);
+ scrollbar-width:none;
+}
+aside.nav::-webkit-scrollbar{display:none}
+aside.nav .brand{display:none!important}
+aside.nav a,aside.nav button{
+ flex:0 0 auto!important;width:auto!important;margin:0!important;
+ padding:10px 13px!important;border:1px solid transparent!important;
+ border-radius:11px!important;background:transparent!important;
+ color:#E9EDF0!important;font-size:.84rem!important;font-weight:700!important;
+ text-decoration:none!important;white-space:nowrap;
+}
+aside.nav a:hover,aside.nav button:hover{background:rgba(255,255,255,.09)!important}
+aside.nav a.on{background:var(--bf-gold)!important;color:#202A35!important}
+main{max-width:1180px!important;margin:0 auto!important}
+main>h1{margin:4px 0 8px}
+.card{
+ background:rgba(255,255,255,.94)!important;border:1px solid var(--bf-line)!important;
+ border-radius:var(--bf-radius)!important;box-shadow:var(--bf-shadow)!important;
+ padding:19px!important;overflow-wrap:anywhere;
+}
+main .card{border-top:1px solid var(--bf-line)!important}
+main form.card{border-top:1px solid var(--bf-line)!important}
+main form.card>strong,main .card>strong{
+ color:var(--bf-ink)!important;font:700 1.12rem Manrope,system-ui,sans-serif!important;
+ letter-spacing:-.02em;margin-bottom:5px;
+}
+main #list .card:nth-child(n){border-top:1px solid var(--bf-line)!important}
+main #msg{color:var(--bf-navy)!important;font-weight:700}
+label{color:#34404B;font-size:.9rem;font-weight:700}
+input,textarea,select{
+ width:100%;max-width:100%;font:500 .95rem Manrope,system-ui,sans-serif!important;
+ color:var(--bf-ink)!important;background:#FBFCFB!important;
+ border:1px solid #DDE2E2!important;border-radius:11px!important;
+ padding:12px 13px!important;outline:none;transition:border-color .18s,box-shadow .18s;
+}
+input:focus,textarea:focus,select:focus{
+ border-color:var(--bf-gold)!important;box-shadow:0 0 0 3px rgba(197,164,109,.15)!important;outline:none!important;
+}
+button{
+ font:700 .9rem Manrope,system-ui,sans-serif!important;
+ color:var(--bf-ink)!important;background:#fff!important;
+ border:1px solid #D9DEDF!important;border-radius:11px!important;
+ padding:11px 16px!important;cursor:pointer;transition:transform .18s,box-shadow .18s,background .18s;
+}
+button:hover{box-shadow:0 5px 14px rgba(31,43,54,.09);transform:translateY(-1px)}
+button.gold,main button.gold{
+ color:#202A35!important;background:linear-gradient(135deg,#D8C298,#B9955D)!important;
+ border:1px solid #B9955D!important;
+}
+main .low{color:#9B3F37!important;background:#F9EDEC!important;border-radius:8px;padding:5px 9px;display:inline-block}
+.stats{gap:14px!important;margin:20px 0 22px!important}
+.stats .card{min-height:145px;display:flex;flex-direction:column;align-items:flex-start;gap:5px}
+.stats i{width:38px!important;height:38px!important;border-radius:12px!important;
+ background:#F1EBDD!important;color:var(--bf-navy);font-style:normal;font-size:1.05rem!important}
+.stats b{font:700 clamp(1.35rem,2.5vw,1.85rem) Fraunces,Georgia,serif!important;color:var(--bf-ink)}
+.stats small{font-size:.78rem}
+.cols{gap:15px!important}
+main .card.dark{
+ background:linear-gradient(145deg,#263442,#34485B)!important;color:#F5F5F1!important;
+ border:1px solid rgba(255,255,255,.07)!important;
+}
+main .card.dark h2{color:#F5F5F1!important}
+main .card.dark .chips button{
+ color:#F4F1E8!important;border-color:rgba(220,199,158,.5)!important;background:rgba(255,255,255,.07)!important;
+}
+main .card.dark input{background:#F9FAF8!important;color:var(--bf-ink)!important}
+.row{border-color:#E9ECEB!important;padding:12px 0!important}
+table{font-size:.9rem}
+td{border-color:#E9ECEB!important;padding:11px 8px!important}
+img#logo{border:1px solid var(--bf-line);box-shadow:var(--bf-shadow)}
+a.card:hover{transform:translateY(-2px);box-shadow:0 16px 34px rgba(31,43,54,.09)!important}
+#invoice{background:#fff}
+@media(min-width:900px){
+ body{padding:28px 34px 36px 278px!important}
+ aside.nav{
+  position:fixed!important;inset:0 auto 0 0!important;width:248px!important;height:100vh;
+  display:flex!important;flex-direction:column!important;align-items:stretch!important;
+  gap:7px!important;margin:0!important;padding:26px 16px!important;
+  border-radius:0!important;overflow-y:auto!important;overflow-x:hidden!important;
+  background:linear-gradient(165deg,#202A35 0%,#2B3B4B 100%)!important;
+ }
+ aside.nav .brand{
+  display:block!important;color:#E3CCA0!important;
+  font:600 1.32rem Fraunces,Georgia,serif!important;text-align:left!important;
+  padding:8px 12px 25px;margin:0 0 8px!important;letter-spacing:-.02em;
+ }
+ aside.nav a,aside.nav button{
+  display:block!important;width:100%!important;text-align:left!important;
+  padding:13px 14px!important;font-size:.9rem!important;
+ }
+ main{margin:0 auto!important}
+}
+@media(max-width:520px){
+ body{padding:14px!important}
+ aside.nav{width:calc(100% + 28px)!important;margin:-14px -14px 20px!important;padding:10px 12px!important}
+ aside.nav a,aside.nav button{padding:9px 11px!important;font-size:.79rem!important}
+ .card{padding:15px!important}
+ .stats{gap:10px!important}
+ .stats .card{min-height:132px}
+ .stats b{font-size:1.25rem!important}
+ header{flex-wrap:wrap}
+}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{scroll-behavior:auto!important;transition:none!important;animation:none!important}}
+@media print{
+ body{background:#fff!important;padding:0!important}
+ aside.nav{display:none!important}
+ .card{box-shadow:none!important}
+}
+</style>
+
 </head>
 <body>
 <aside class="nav"><div class="brand">BusinessFlow AI</div><a href="dashboard.html">🏠 Dashboard</a><a href="customers.html" class="on">👥 Customers</a><a href="products.html">📦 Inventory</a><a href="orders.html">🧾 Orders &amp; invoices</a><a href="reports.html">📊 Reports</a><a href="profile.html">⚙️ Business profile</a><button id="logout" type="button">↩ Log out</button></aside>
