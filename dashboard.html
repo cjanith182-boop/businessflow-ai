@@ -4,78 +4,74 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Dashboard | BusinessFlow AI</title>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600&family=Manrope:wght@400;600;700&display=swap" rel="stylesheet">
 <style>
-*{box-sizing:border-box}
-body{margin:0;font-family:system-ui,sans-serif;background:#FBF8F2;color:#2F2E2C;padding:20px}
-main{max-width:720px;margin:auto}
-header{display:flex;justify-content:space-between;align-items:center;gap:12px}
-button{padding:10px 18px;border:1px solid #C6A766;border-radius:30px;background:#FFFDF9;color:#2F2E2C;font-weight:700}
-h1{margin:28px 0 4px;overflow-wrap:anywhere}
-.muted{color:#69655E;margin:0 0 22px}
-.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:12px}
-.card{background:#FFFDF9;border:1px solid #EFE3C6;border-radius:18px;padding:18px}
-.card small{display:block;margin-top:8px;color:#69655E}
-.stats{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:12px}
-.stats .card:first-child{grid-column:1/-1}
-.stats b{display:block;font-size:1.5rem}
-.bars{display:flex;gap:6px;align-items:flex-end;height:130px}
-.bars div{flex:1;height:100%;display:flex;flex-direction:column;justify-content:flex-end;text-align:center;font-size:.7rem}
-.bars i{display:block;background:#C6A766;border-radius:5px 5px 0 0}
-select,input{padding:11px;border:1px solid #D8CCAE;border-radius:10px;font:1rem system-ui;background:#fff;color:#2F2E2C}
-input{width:100%}
-.box{margin-bottom:12px}
-.box button{margin:8px 6px 0 0}
-</style>
-<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600&family=Manrope:wght@400;600;700;800&display=swap" rel="stylesheet"><style id="theme">
-body{font-family:Manrope,system-ui,sans-serif;background:radial-gradient(circle at 100% 0,#F3E7C9 0,transparent 45%),#FBF8F2;min-height:100vh}
-h1{font-family:Fraunces,Georgia,serif}
-.card,body>main:has(>#form:not(.card)){box-shadow:0 14px 32px -22px rgba(110,85,30,.55);border-color:#EFE6D0;border-radius:20px}
-a.card{transition:transform .2s}
-a.card:active{transform:scale(.97)}
-input,textarea,select{font-family:inherit}
-input:focus,textarea:focus,select:focus{outline:2px solid #C6A766;outline-offset:1px}
-button{font-family:inherit;cursor:pointer}
-button:active{transform:scale(.97)}
-.stats .card:first-child{background:linear-gradient(135deg,#34322F,#4A4640);color:#FFF8E8;border:0}
-.stats b{font-family:Fraunces,Georgia,serif;font-size:1.8rem}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Manrope,system-ui,sans-serif;background:linear-gradient(200deg,#F1E1BA,#FBF8F2 35%);color:#2F2E2C;min-height:100vh}
+h1,h2,b,.brand{font-family:Fraunces,Georgia,serif}
+a{color:inherit;text-decoration:none}
+aside{position:fixed;inset:0 auto 0 0;width:240px;background:linear-gradient(170deg,#15130F 65%,#5A4418);color:#F5E6BF;padding:22px 14px;transform:translateX(-100%);transition:transform .25s;z-index:5;overflow:auto}
+aside.open{transform:none}
+.brand{font-size:1.35rem;text-align:center;margin-bottom:22px;color:#E9CD85}
+aside a,aside button{display:block;width:100%;padding:13px 16px;border:0;border-radius:14px;background:none;color:inherit;font:600 1rem Manrope,sans-serif;text-align:left}
+aside a.on{background:linear-gradient(135deg,#E6CB85,#A88535);color:#1B1812}
+main{padding:14px;max-width:1150px}
+header{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:18px}
+#open,select{border:1px solid #E6D6AC;background:#FFFDF9;border-radius:12px;padding:9px 13px;font:600 1rem Manrope,sans-serif;color:#2F2E2C}
+h1{font-size:1.8rem;overflow-wrap:anywhere}
+.muted{color:#746E62;font-size:.9rem}
+.stats{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:16px 0}
+.card{background:#FFFDF9;border:1px solid #EFE3C6;border-radius:18px;padding:15px;box-shadow:0 16px 30px -24px #7A5F28;min-width:0}
+.stats i{display:grid;place-items:center;width:42px;height:42px;border-radius:50%;background:linear-gradient(135deg,#F0DCA6,#C6A766);font-style:normal;font-size:1.2rem;margin-bottom:8px}
+.stats b{display:block;font-size:1.35rem;overflow-wrap:anywhere}
+.stats small{display:block;color:#746E62}
+.cols{display:grid;gap:12px}
+.dark{background:linear-gradient(160deg,#17150F,#2C2416);color:#F5E6BF;border:0}
+h2{font-size:1.1rem;margin-bottom:10px}
+svg{width:100%;height:auto;display:block}
+.row{display:flex;justify-content:space-between;gap:10px;padding:10px 0;border-top:1px solid #EFE3C6;font-size:.9rem}
+.track{height:7px;background:#EFE9DA;border-radius:9px;margin:5px 0 12px}
+.track div{height:100%;background:#C6A766;border-radius:9px}
+.chips button{margin:0 6px 8px 0;padding:8px 13px;border-radius:30px;border:1px solid #A88535;background:none;color:inherit;font:600 .85rem Manrope,sans-serif}
+.dark input{width:100%;padding:13px;border-radius:30px;border:1px solid #A88535;background:#FFFDF9;font:1rem Manrope,sans-serif}
+#answer{white-space:pre-line;margin-top:10px}
+@media(min-width:900px){
+aside{transform:none}#open{display:none}main{margin-left:240px;padding:26px}
+.stats{grid-template-columns:repeat(4,1fr)}
+.cols{grid-template-columns:2fr 1fr;align-items:start}
+}
 </style>
 </head>
 <body>
-<style>
-.menu summary{position:fixed;top:10px;right:10px;z-index:30;list-style:none;font-size:1.5rem;background:#FFFDF9;border:1px solid #C6A766;border-radius:12px;padding:4px 13px;cursor:pointer}
-.menu summary::-webkit-details-marker{display:none}
-.menu nav{position:fixed;top:0;right:0;bottom:0;width:250px;max-width:80%;z-index:20;background:#FFFDF9;border-left:1px solid #C6A766;box-shadow:-12px 0 30px rgba(0,0,0,.15);padding:70px 18px 18px;overflow:auto}
-.menu nav a{display:block;padding:14px 0;border-bottom:1px solid #EFE3C6;color:#2F2E2C;text-decoration:none;font-weight:600}
-main>header{padding-right:56px}
-main{padding-top:36px}
-@media print{.menu{display:none}}
-</style>
-<details class="menu"><summary aria-label="Menu">☰</summary><nav><a href="dashboard.html">🏠 Dashboard</a><a href="profile.html">👤 Business profile</a><a href="customers.html">➕ Add customer</a><a href="products.html">➕ Add product</a><a href="orders.html">🧾 New order / invoices</a><a href="reports.html">📊 Reports</a></nav></details>
-
+<aside id="side">
+  <div class="brand">BusinessFlow AI</div>
+  <a class="on" href="dashboard.html">🏠 Dashboard</a>
+  <a href="customers.html">👥 Customers</a>
+  <a href="products.html">📦 Inventory</a>
+  <a href="orders.html">🧾 Orders &amp; invoices</a>
+  <a href="reports.html">📊 Reports</a>
+  <a href="profile.html">⚙️ Business profile</a>
+  <button id="logout" type="button">↩ Log out</button>
+</aside>
 <main>
-  <header><strong>BusinessFlow AI</strong><button id="logout" type="button">Log out</button></header>
+  <header><button id="open" type="button" aria-label="Menu">☰</button><span></span><select id="currency" aria-label="Currency"><option value="LKR">Rs (LKR)</option><option value="USD">$ (USD)</option><option value="EUR">€ (EUR)</option><option value="GBP">£ (GBP)</option><option value="INR">₹ (INR)</option><option value="AED">AED</option><option value="AUD">A$ (AUD)</option></select></header>
   <h1 id="biz">Loading…</h1>
-  <p class="muted" id="msg" role="status"></p>
-  <p><label>Currency <select id="currency"><option value="LKR">Rs (LKR)</option><option value="USD">$ (USD)</option><option value="EUR">€ (EUR)</option><option value="GBP">£ (GBP)</option><option value="INR">₹ (INR)</option><option value="AED">AED (AED)</option><option value="AUD">A$ (AUD)</option></select></label></p>
+  <p class="muted" id="msg" role="status">Here’s what’s happening with your business.</p>
   <div class="stats">
-    <div class="card">Today's sales<b id="today">–</b></div>
-    <div class="card">Not paid<b id="unpaid">–</b></div>
-    <div class="card">Low stock<b id="lowCount">–</b></div>
+    <div class="card"><i>💰</i>Total revenue<b id="total">–</b><small id="trend"></small></div>
+    <div class="card"><i>👥</i>Customers<b id="custCount">–</b></div>
+    <div class="card"><i>🛒</i>Orders<b id="orderCount">–</b><small id="today"></small></div>
+    <div class="card"><i>📦</i>Items in stock<b id="items">–</b><small id="lowCount"></small></div>
   </div>
-  <div class="card box"><strong>Last 7 days</strong><div class="bars" id="chart"></div></div>
-  <div class="card box">
-    <strong>Ask about your business</strong>
-    <div><button type="button" data-q="today">Today's sales</button><button type="button" data-q="unpaid">Who has not paid?</button><button type="button" data-q="stock">Low stock</button><button type="button" data-q="best">Best seller</button></div>
-    <form id="ask"><input id="q" placeholder="e.g. unpaid, stock, sales" aria-label="Question"></form>
-    <p id="answer" role="status" style="white-space:pre-line"></p>
-  </div>
-  <div class="grid">
-    <a class="card" href="reports.html" style="color:inherit;text-decoration:none"><strong>Reports</strong><small>Open →</small></a>
-    <a class="card" href="profile.html" style="color:inherit;text-decoration:none"><strong>Business profile</strong><small>Open →</small></a>
-    <a class="card" href="customers.html" style="color:inherit;text-decoration:none"><strong>Customers</strong><small>Open →</small></a>
-    <a class="card" href="products.html" style="color:inherit;text-decoration:none"><strong>Products &amp; stock</strong><small>Open →</small></a>
-    <a class="card" href="orders.html" style="color:inherit;text-decoration:none"><strong>Orders</strong><small>Open →</small></a>
-    <a class="card" href="orders.html" style="color:inherit;text-decoration:none"><strong>Invoices</strong><small>Open →</small></a>
+  <div class="cols">
+    <section class="card dark"><h2>📈 Sales, last 7 days</h2><div id="chart"></div></section>
+    <section class="card dark"><h2>✨ Business helper</h2>
+      <div class="chips"><button type="button" data-q="today">Today’s sales</button><button type="button" data-q="unpaid">Not paid</button><button type="button" data-q="stock">Low stock</button><button type="button" data-q="best">Best seller</button></div>
+      <form id="ask"><input id="q" placeholder="Ask about sales or stock…" aria-label="Question"></form>
+      <p id="answer" role="status"></p>
+    </section>
+    <section class="card"><h2>🛒 Recent orders</h2><div id="recent"></div></section>
+    <section class="card"><h2>🏆 Top products</h2><div id="top"></div></section>
   </div>
 </main>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script>
@@ -85,76 +81,105 @@ const db = supabase.createClient(
   'sb_publishable_JFxhxOCusRnLr8_NGa9aBA_t7L9NtSV'
 );
 const $ = id => document.getElementById(id);
-const toLogin = () => location.replace('auth.html');
-
-$('logout').onclick = async () => { await db.auth.signOut(); toLogin(); };
-
-let cur = 'Rs', orders = [], products = [], bizId;
-const money = n => cur + ' ' + Number(n).toFixed(2);
+const symbols = {LKR:'Rs',USD:'$',EUR:'€',GBP:'£',INR:'₹',AED:'AED',AUD:'A$'};
+let cur = 'Rs', orders = [], products = [], customers = 0, bizId;
+const money = n => cur + ' ' + Number(n).toLocaleString('en', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
 const sum = list => list.reduce((t, o) => t + Number(o.total), 0);
+const daysAgo = n => { const d = new Date(); d.setDate(d.getDate() - n); return d; };
 const onDay = date => orders.filter(o => new Date(o.created_at).toDateString() === date.toDateString());
-const unpaid = () => orders.filter(o => !o.paid);
 const low = () => products.filter(p => p.stock <= p.low_stock);
+const unpaid = () => orders.filter(o => !o.paid);
+
+function sold() {
+  const count = {};
+  orders.forEach(o => o.order_items.forEach(i => count[i.name] = (count[i.name] || 0) + i.qty));
+  return Object.entries(count).sort((a, b) => b[1] - a[1]).slice(0, 4);
+}
+
+function line(parent, left, right) {
+  const row = parent.appendChild(document.createElement('div'));
+  row.className = 'row';
+  row.appendChild(document.createElement('span')).textContent = left;
+  row.appendChild(document.createElement('span')).textContent = right;
+}
 
 function render() {
-  $('today').textContent = money(sum(onDay(new Date())));
-  $('unpaid').textContent = money(sum(unpaid()));
-  $('lowCount').textContent = low().length;
-  const days = [...Array(7)].map((_, i) => { const x = new Date(); x.setDate(x.getDate() - 6 + i); return x; });
-  const values = days.map(x => sum(onDay(x)));
+  const days = [6,5,4,3,2,1,0].map(daysAgo);
+  const values = days.map(d => sum(onDay(d)));
+  const week = values.reduce((a, b) => a + b, 0);
+  const before = [13,12,11,10,9,8,7].reduce((t, n) => t + sum(onDay(daysAgo(n))), 0);
+  $('total').textContent = money(sum(orders));
+  $('trend').textContent = before ? (week >= before ? '↑ ' : '↓ ') + Math.abs((week - before) / before * 100).toFixed(1) + '% vs last week' : 'This week ' + money(week);
+  $('custCount').textContent = customers;
+  $('orderCount').textContent = orders.length;
+  $('today').textContent = onDay(new Date()).length + ' today';
+  $('items').textContent = products.reduce((t, p) => t + p.stock, 0);
+  $('lowCount').textContent = low().length + ' low stock';
+
   const max = Math.max(...values, 1);
-  $('chart').replaceChildren(...days.map((x, i) => {
-    const col = document.createElement('div');
-    const n = document.createElement('span'), bar = document.createElement('i'), day = document.createElement('span');
-    n.textContent = values[i] ? Math.round(values[i]) : '';
-    bar.style.height = (values[i] / max * 70) + '%';
-    day.textContent = x.toLocaleDateString('en', { weekday: 'short' });
-    col.append(n, bar, day);
-    return col;
-  }));
+  const pts = values.map((v, i) => [20 + i * 60, 140 - v / max * 115]);
+  const path = pts.map(p => p.join(',')).join(' ');
+  $('chart').innerHTML = '<svg viewBox="0 0 400 175" role="img" aria-label="Sales chart">' +
+    [25,63,101,140].map(y => '<line x1="10" x2="390" y1="' + y + '" y2="' + y + '" stroke="#4A4030"/>').join('') +
+    '<polygon points="20,140 ' + path + ' 380,140" fill="#C6A766" opacity=".25"/>' +
+    '<polyline points="' + path + '" fill="none" stroke="#F0CF73" stroke-width="3"/>' +
+    pts.map((p, i) => '<circle cx="' + p[0] + '" cy="' + p[1] + '" r="4" fill="#FFE6A3"/><text x="' + p[0] + '" y="165" fill="#D9C99E" font-size="12" text-anchor="middle">' + days[i].toLocaleDateString('en', { weekday: 'short' }) + '</text>').join('') + '</svg>';
+
+  $('recent').replaceChildren();
+  orders.slice(0, 5).forEach(o => line($('recent'), '#' + o.invoice_no + ' ' + o.customer_name, money(o.total) + (o.paid ? ' ✅' : ' ⏳')));
+  if (!orders.length) line($('recent'), 'No orders yet', '');
+
+  const top = sold();
+  $('top').replaceChildren();
+  top.forEach(([name, qty]) => {
+    line($('top'), name, qty + ' sold');
+    const track = $('top').appendChild(document.createElement('div'));
+    track.className = 'track';
+    track.appendChild(document.createElement('div')).style.width = (qty / top[0][1] * 100) + '%';
+  });
+  if (!top.length) line($('top'), 'No sales yet', '');
 }
 
 function answer(q) {
   q = q.toLowerCase();
   if (/unpaid|paid|owe|ණය|ගෙව/.test(q)) return unpaid().map(o => '#' + o.invoice_no + ' ' + o.customer_name + ': ' + money(o.total)).join('\n') || 'Everyone has paid.';
   if (/stock|තොග/.test(q)) return low().map(p => p.name + ': ' + p.stock + ' left').join('\n') || 'No low stock.';
-  if (/best|top|වැඩිපුර/.test(q)) {
-    const count = {};
-    orders.forEach(o => o.order_items.forEach(i => count[i.name] = (count[i.name] || 0) + i.qty));
-    const top = Object.entries(count).sort((x, y) => y[1] - x[1])[0];
-    return top ? top[0] + ' (' + top[1] + ' sold)' : 'No sales yet.';
-  }
+  if (/best|top|වැඩිපුර/.test(q)) { const t = sold()[0]; return t ? t[0] + ' (' + t[1] + ' sold)' : 'No sales yet.'; }
   if (/sale|today|අද|විකු/.test(q)) return 'Today: ' + money(sum(onDay(new Date()))) + ' from ' + onDay(new Date()).length + ' order(s).';
   return 'I can answer about sales, unpaid invoices, stock and best seller.';
 }
 
+$('open').onclick = e => { e.stopPropagation(); $('side').classList.toggle('open'); };
+document.querySelector('main').onclick = () => $('side').classList.remove('open');
 document.querySelectorAll('[data-q]').forEach(x => x.onclick = () => $('answer').textContent = answer(x.dataset.q));
 $('ask').onsubmit = e => { e.preventDefault(); $('answer').textContent = answer($('q').value); };
+$('logout').onclick = async () => { await db.auth.signOut(); location.replace('auth.html'); };
 $('currency').onchange = async () => {
   const value = $('currency').value;
   const { error } = await db.from('businesses').update({ currency: value }).eq('id', bizId);
   if (error) { $('msg').textContent = 'Could not save currency.'; return; }
-  cur = ({LKR:'Rs',USD:'$',EUR:'€',GBP:'£',INR:'₹',AED:'AED',AUD:'A$'})[value];
+  cur = symbols[value];
   $('answer').textContent = '';
   render();
 };
 
 (async () => {
   const { data: { session } } = await db.auth.getSession();
-  if (!session) return toLogin();
-  const [biz, o, p] = await Promise.all([
+  if (!session) return location.replace('auth.html');
+  const [biz, o, p, c] = await Promise.all([
     db.from('businesses').select('id,name,currency').single(),
     db.from('orders').select('invoice_no,customer_name,total,paid,created_at,order_items(name,qty)').eq('cancelled', false).order('created_at', { ascending: false }),
-    db.from('products').select('name,stock,low_stock')
+    db.from('products').select('name,stock,low_stock'),
+    db.from('customers').select('id', { count: 'exact', head: true })
   ]);
-  if (biz.error || o.error || p.error) { $('biz').textContent = 'Dashboard'; $('msg').textContent = 'Could not load. Refresh the page.'; return; }
+  if (biz.error || o.error || p.error || c.error) { $('biz').textContent = 'Dashboard'; $('msg').textContent = 'Could not load. Refresh the page.'; return; }
   bizId = biz.data.id;
   orders = o.data;
   products = p.data;
-  cur = ({LKR:'Rs',USD:'$',EUR:'€',GBP:'£',INR:'₹',AED:'AED',AUD:'A$'})[biz.data.currency];
+  customers = c.count;
+  cur = symbols[biz.data.currency];
   $('currency').value = biz.data.currency;
-  $('biz').textContent = biz.data.name;
-  $('msg').textContent = session.user.email;
+  $('biz').textContent = 'Welcome back, ' + biz.data.name + '! 👋';
   render();
 })();
 </script>
