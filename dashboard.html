@@ -10,12 +10,8 @@
 body{font-family:Manrope,system-ui,sans-serif;background:linear-gradient(200deg,#F1E1BA,#FBF8F2 35%);color:#2F2E2C;min-height:100vh}
 h1,h2,b,.brand{font-family:Fraunces,Georgia,serif}
 a{color:inherit;text-decoration:none}
-aside{position:fixed;inset:0 auto 0 0;width:240px;background:linear-gradient(170deg,#15130F 65%,#5A4418);color:#F5E6BF;padding:22px 14px;transform:translateX(-100%);transition:transform .25s;z-index:5;overflow:auto}
-aside.open{transform:none}
-.brand{font-size:1.35rem;text-align:center;margin-bottom:22px;color:#E9CD85}
-aside a,aside button{display:block;width:100%;padding:13px 16px;border:0;border-radius:14px;background:none;color:inherit;font:600 1rem Manrope,sans-serif;text-align:left}
-aside a.on{background:linear-gradient(135deg,#E6CB85,#A88535);color:#1B1812}
-main{padding:14px;max-width:1150px}
+body{padding:20px}
+main{max-width:1150px}
 header{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:18px}
 #open,select{border:1px solid #E6D6AC;background:#FFFDF9;border-radius:12px;padding:9px 13px;font:600 1rem Manrope,sans-serif;color:#2F2E2C}
 h1{font-size:1.8rem;overflow-wrap:anywhere}
@@ -36,25 +32,43 @@ svg{width:100%;height:auto;display:block}
 .dark input{width:100%;padding:13px;border-radius:30px;border:1px solid #A88535;background:#FFFDF9;font:1rem Manrope,sans-serif}
 #answer{white-space:pre-line;margin-top:10px}
 @media(min-width:900px){
-aside{transform:none}#open{display:none}main{margin-left:240px;padding:26px}
+main{padding:0}
 .stats{grid-template-columns:repeat(4,1fr)}
 .cols{grid-template-columns:2fr 1fr;align-items:start}
 }
 </style>
+<style id="shell">
+body{background:linear-gradient(200deg,#F1E1BA,#FBF8F2 35%);min-height:100vh}
+aside.nav{position:static;display:flex;gap:6px;overflow-x:auto;width:auto;transform:none;background:linear-gradient(120deg,#15130F,#4A3914);color:#F5E6BF;padding:12px;margin:-20px -20px 18px;border-radius:0 0 18px 18px}
+aside.nav .brand{display:none}
+aside.nav a,aside.nav button{flex:none;width:auto;margin:0;padding:10px 14px;border:0;border-radius:14px;background:none;color:#F5E6BF;font:600 .95rem Manrope,system-ui,sans-serif;text-decoration:none}
+aside.nav a.on{background:linear-gradient(135deg,#E6CB85,#A88535);color:#1B1812}
+main h1{font-family:Fraunces,Georgia,serif;font-size:2rem;color:#7A5A12}
+main .card{background:#FFFDF9;border:1px solid #EFE3C6;border-top:4px solid #C6A766;box-shadow:0 16px 30px -24px #7A5F28}
+main form.card{border-top-color:#2F2A1E}
+main form.card>strong,main .card>strong{display:block;font:600 1.2rem Fraunces,Georgia,serif;color:#7A5A12}
+main #list .card:nth-child(3n+1){border-top-color:#2E8B6A}
+main #list .card:nth-child(3n+2){border-top-color:#3D6FB6}
+main #list .card:nth-child(3n){border-top-color:#C4703A}
+main .low{color:#B3261E;background:#FCE8E6;border-radius:8px;padding:4px 10px;display:inline-block}
+main #msg{color:#7A5A12;font-weight:700}
+main button.gold{background:linear-gradient(135deg,#E6CB85,#A88535);border:0}
+body.viewing aside.nav{display:none}
+@media(min-width:900px){
+body{padding:26px 26px 26px 266px}
+aside.nav{position:fixed;inset:0 auto 0 0;width:240px;display:block;margin:0;border-radius:0;padding:22px 14px;overflow:auto;background:linear-gradient(170deg,#15130F 65%,#5A4418)}
+aside.nav .brand{display:block;font:600 1.35rem Fraunces,Georgia,serif;text-align:center;margin-bottom:22px;color:#E9CD85}
+aside.nav a,aside.nav button{display:block;width:100%;text-align:left;padding:13px 16px}
+main{margin:0 auto}
+}
+main .card.dark{background:linear-gradient(160deg,#17150F,#2C2416);border:0;color:#F5E6BF}
+@media print{aside.nav{display:none}body{padding:0}}
+</style>
 </head>
 <body>
-<aside id="side">
-  <div class="brand">BusinessFlow AI</div>
-  <a class="on" href="dashboard.html">🏠 Dashboard</a>
-  <a href="customers.html">👥 Customers</a>
-  <a href="products.html">📦 Inventory</a>
-  <a href="orders.html">🧾 Orders &amp; invoices</a>
-  <a href="reports.html">📊 Reports</a>
-  <a href="profile.html">⚙️ Business profile</a>
-  <button id="logout" type="button">↩ Log out</button>
-</aside>
+<aside class="nav"><div class="brand">BusinessFlow AI</div><a href="dashboard.html" class="on">🏠 Dashboard</a><a href="customers.html">👥 Customers</a><a href="products.html">📦 Inventory</a><a href="orders.html">🧾 Orders &amp; invoices</a><a href="reports.html">📊 Reports</a><a href="profile.html">⚙️ Business profile</a><button id="logout" type="button">↩ Log out</button></aside>
 <main>
-  <header><button id="open" type="button" aria-label="Menu">☰</button><span></span><select id="currency" aria-label="Currency"><option value="LKR">Rs (LKR)</option><option value="USD">$ (USD)</option><option value="EUR">€ (EUR)</option><option value="GBP">£ (GBP)</option><option value="INR">₹ (INR)</option><option value="AED">AED</option><option value="AUD">A$ (AUD)</option></select></header>
+  <header><span></span><select id="currency" aria-label="Currency"><option value="LKR">Rs (LKR)</option><option value="USD">$ (USD)</option><option value="EUR">€ (EUR)</option><option value="GBP">£ (GBP)</option><option value="INR">₹ (INR)</option><option value="AED">AED</option><option value="AUD">A$ (AUD)</option></select></header>
   <h1 id="biz">Loading…</h1>
   <p class="muted" id="msg" role="status">Here’s what’s happening with your business.</p>
   <div class="stats">
@@ -149,8 +163,6 @@ function answer(q) {
   return 'I can answer about sales, unpaid invoices, stock and best seller.';
 }
 
-$('open').onclick = e => { e.stopPropagation(); $('side').classList.toggle('open'); };
-document.querySelector('main').onclick = () => $('side').classList.remove('open');
 document.querySelectorAll('[data-q]').forEach(x => x.onclick = () => $('answer').textContent = answer(x.dataset.q));
 $('ask').onsubmit = e => { e.preventDefault(); $('answer').textContent = answer($('q').value); };
 $('logout').onclick = async () => { await db.auth.signOut(); location.replace('auth.html'); };
