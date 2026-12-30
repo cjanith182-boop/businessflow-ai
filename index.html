@@ -3,62 +3,60 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>BusinessFlow AI | Manage Smarter. Grow Faster.</title>
-<meta name="description" content="Customers, stock, invoices and reports for small businesses, on your phone.">
-<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600&family=Manrope:wght@400;600;700;800&display=swap" rel="stylesheet">
+<title>BusinessFlow AI | Grow Smarter. Manage Better.</title>
+<meta name="description" content="Manage customers, inventory, orders and invoices in one place.">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600&family=Manrope:wght@400;600;700&display=swap" rel="stylesheet">
 <style>
 *{box-sizing:border-box;margin:0;padding:0}
-html{scroll-behavior:smooth}
-body{font-family:Manrope,system-ui,sans-serif;background:#FBF8F2;color:#2F2E2C;line-height:1.6}
-.wrap{max-width:1040px;margin:auto;padding:0 20px}
-header{position:sticky;top:0;background:rgba(251,248,242,.88);backdrop-filter:blur(10px);z-index:2}
-nav{display:flex;justify-content:space-between;align-items:center;padding-top:14px;padding-bottom:14px;font-weight:800}
+html{scroll-behavior:smooth;scroll-padding-top:110px}
+body{font-family:Manrope,system-ui,sans-serif;background:#F8F6F0;color:#252525;line-height:1.65}
+h1,h2,h3{font-family:Fraunces,Georgia,serif;line-height:1.15}
 a{color:inherit;text-decoration:none}
-.btn{display:inline-block;background:linear-gradient(135deg,#EAD9A9,#C6A766);padding:15px 30px;border-radius:40px;font-weight:800;box-shadow:0 14px 28px -14px #9C7C35}
-.small{padding:8px 18px;font-size:.9rem}
-h1,h2{font-family:Fraunces,Georgia,serif;line-height:1.1}
-h1{font-size:clamp(2.7rem,11vw,4.6rem)}
-h1 em{font-style:normal;color:#9A7A32}
-.hero{display:grid;gap:44px;padding-top:40px;padding-bottom:70px;text-align:center;justify-items:center}
-.hero p{color:#69655E;margin:18px auto 28px;max-width:30em}
-.phone{width:min(290px,100%);border:10px solid #2F2E2C;border-radius:38px;background:#FFFDF9;padding:20px;text-align:left;box-shadow:0 40px 70px -35px #7A5F28;animation:float 6s ease-in-out infinite}
-.phone div{border:1px solid #EFE3C6;border-radius:14px;padding:10px 14px;margin-top:10px}
-.phone b{display:block;font-size:1.3rem}
-.phone .bars{display:flex;align-items:flex-end;gap:6px;height:90px}
-.bars i{flex:1;background:#C6A766;border-radius:4px}
-@keyframes float{50%{transform:translateY(-10px)}}
-h2{font-size:2rem;margin-bottom:24px;text-align:center}
-.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px;padding-bottom:64px}
-article{background:#FFFDF9;border:1px solid #EFE6D0;border-radius:22px;padding:22px}
-svg{width:34px;height:34px;fill:none;stroke:#9A7A32;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
-article p{color:#69655E}
-.cta{background:#2F2E2C;color:#FFF8E8;text-align:center;border-radius:28px;padding:44px 20px}
-.cta .btn{color:#2F2E2C}
-footer{text-align:center;padding:30px 20px;color:#69655E;font-size:.9rem}
-@media(min-width:800px){.hero{grid-template-columns:1.3fr 1fr;text-align:left;justify-items:start;align-items:center}.hero p{margin-left:0}}
-@media(prefers-reduced-motion:reduce){.phone{animation:none}}
+.w{max-width:1100px;margin:auto;padding:0 20px}
+header{position:sticky;top:0;z-index:9;background:rgba(248,246,240,.94);border-bottom:1px solid #EAE6DD}
+.top{display:flex;justify-content:space-between;align-items:center;gap:8px;padding-top:12px}
+.logo{font:600 1.2rem Fraunces,serif}.logo b{color:#C6A15B}
+nav{display:flex;gap:22px;overflow-x:auto;white-space:nowrap;padding-top:8px;padding-bottom:10px;font-size:.92rem;font-weight:600}
+nav a:hover{color:#8C6D2F}
+.btn{display:inline-block;padding:13px 26px;border-radius:12px;background:#C6A15B;font-weight:700;border:1px solid #C6A15B}
+.alt{background:transparent}
+.small{padding:7px 14px;font-size:.88rem}
+section{padding:64px 0}
+.white{background:#fff;border-block:1px solid #EAE6DD}
+h1{font-size:clamp(2.5rem,9vw,4.2rem);margin-bottom:18px}
+h2{font-size:2rem;margin-bottom:26px}
+.muted,.card p,details p{color:#66635D}
+.hero{display:grid;gap:44px;align-items:center}
+.cta{display:flex;flex-wrap:wrap;gap:12px;margin-top:28px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:14px}
+.card{background:#fff;border:1px solid #EAE6DD;border-radius:18px;padding:22px}
+.card svg{width:30px;height:30px;fill:none;stroke:#C6A15B;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round;margin-bottom:10px}
+.soon{font-size:.72rem;font-weight:700;border:1px solid #C6A15B;border-radius:20px;padding:2px 9px;color:#8C6D2F;margin-left:6px}
+.preview{background:#252525;color:#F8F6F0;border-radius:24px;padding:18px;box-shadow:0 40px 70px -40px #5b4a24}
+.kpi{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:12px 0}
+.kpi div{background:#fff;color:#252525;border-radius:12px;padding:12px;font-size:.8rem}
+.kpi b{display:block;font-size:1.25rem}
+.bars{display:flex;gap:8px;align-items:flex-end;height:90px}
+.bars i{flex:1;background:#C6A15B;border-radius:5px 5px 0 0}
+details{background:#fff;border:1px solid #EAE6DD;border-radius:12px;padding:15px 18px;margin-bottom:10px}
+summary{font-weight:700;cursor:pointer}
+footer{background:#252525;color:#D8D4CA;padding:44px 0;font-size:.92rem}
+footer a{display:block;padding:4px 0}
+@media(min-width:860px){.hero{grid-template-columns:1.15fr 1fr}.top+nav{justify-content:center}}
 </style>
 </head>
 <body>
-<header><nav class="wrap"><span>✦ BusinessFlow AI</span><a class="btn small" href="auth.html">Log in</a></nav></header>
-<main class="wrap">
-  <section class="hero">
-    <div>
-      <h1>Manage Smarter. <em>Grow Faster.</em></h1>
-      <p>Customers, stock, invoices and reports for your shop, all from your phone.</p>
-      <a class="btn" href="auth.html">Get Started</a>
-    </div>
-    <div class="phone" role="img" aria-label="Sample dashboard">
-      <small>Sample dashboard</small>
-      <div>Today’s sales<b>Rs 48,250</b></div>
-      <div class="bars"><i style="height:40%"></i><i style="height:60%"></i><i style="height:45%"></i><i style="height:75%"></i><i style="height:65%"></i><i style="height:100%"></i></div>
-      <div>Low stock<b>4 items</b></div>
-    </div>
-  </section>
-  <h2>Everything your shop needs</h2>
-  <section class="grid"><article><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 12a4 4 0 1 0 0-8 4 4 0 0 0 0 8zM4 21c0-4 4-6 8-6s8 2 8 6"/></svg><h3>Customers</h3><p>Contacts and notes in one place.</p></article><article><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 8l9-5 9 5v8l-9 5-9-5zM3 8l9 5 9-5M12 13v8"/></svg><h3>Stock control</h3><p>Stock goes down with every order. Low stock is flagged.</p></article><article><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h12v18l-3-2-3 2-3-2-3 2zM9 8h6M9 12h6"/></svg><h3>Invoices</h3><p>Create, print or save as PDF, and track payment.</p></article><article><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg><h3>Reports</h3><p>Monthly sales, best sellers and unpaid bills.</p></article></section>
-  <section class="cta"><h2>Start with your first product</h2><a class="btn" href="auth.html">Get Started</a></section>
+<header><div class="w top"><a class="logo" href="#home">BusinessFlow <b>AI</b></a><span><a class="btn alt small" href="auth.html">Log In</a> <a class="btn small" href="auth.html">Get Started</a></span></div>
+<nav class="w"><a href="#home">Home</a><a href="#features">Features</a><a href="#solutions">Solutions</a><a href="#how">How It Works</a><a href="#about">About</a><a href="#faq">FAQ</a></nav></header>
+<main>
+<section id="home"><div class="w hero"><div><h1>Run Your Business. Smarter.</h1><p class="muted">Manage customers, inventory, orders, invoices and business performance in one place.</p><div class="cta"><a class="btn" href="auth.html">Get Started Free</a><a class="btn alt" href="#features">Explore Features</a></div></div>
+<div class="preview" role="img" aria-label="Dashboard preview with sample data"><small>Dashboard preview · sample data</small><div class="kpi"><div>Total revenue<b>Rs 248,500</b></div><div>Orders<b>132</b></div><div>Customers<b>58</b></div><div>Low stock<b>4</b></div></div><div class="bars"><i style="height:35%"></i><i style="height:55%"></i><i style="height:45%"></i><i style="height:70%"></i><i style="height:60%"></i><i style="height:90%"></i><i style="height:100%"></i></div></div></div></section>
+<section class="white" id="about"><div class="w"><h2>Less paperwork, clearer decisions</h2><div class="grid"><div class="card"><h3>Organised</h3><p>Records live in one place instead of notebooks.</p></div><div class="card"><h3>Visible stock</h3><p>See what is running low before it runs out.</p></div><div class="card"><h3>Time saved</h3><p>Totals and invoices are worked out for you.</p></div></div></div></section>
+<section id="features"><div class="w"><h2>Features</h2><div class="grid"><div class="card"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4h7v7H4zM13 4h7v7h-7zM4 13h7v7H4zM13 13h7v7h-7z"/></svg><h3>Smart dashboard</h3><p>Sales, orders, stock and top products at a glance.</p></div><div class="card"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 12a4 4 0 1 0 0-8 4 4 0 0 0 0 8zM4 21c0-4 4-6 8-6s8 2 8 6"/></svg><h3>Customers</h3><p>Keep names, phone numbers and notes together.</p></div><div class="card"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 8l9-5 9 5v8l-9 5-9-5zM3 8l9 5 9-5M12 13v8"/></svg><h3>Products & inventory</h3><p>Stock updates with each order, with low-stock alerts.</p></div><div class="card"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 6h16l-2 9H7L5 3H2M9 20h.01M18 20h.01"/></svg><h3>Orders</h3><p>Create or cancel orders and stock follows.</p></div><div class="card"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h12v18l-3-2-3 2-3-2-3 2zM9 8h6M9 12h6"/></svg><h3>Invoices</h3><p>Print or save as PDF and mark payments.</p></div><div class="card"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg><h3>Monthly reports</h3><p>Sales by day, best sellers and unpaid orders.</p></div><div class="card"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 7h18v12H3zM3 11h18"/></svg><h3>Expenses & profit<span class="soon">Coming soon</span></h3><p>Record costs and see real profit.</p></div><div class="card"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l2 6 6 2-6 2-2 6-2-6-6-2 6-2z"/></svg><h3>AI assistant<span class="soon">Coming soon</span></h3><p>Ask questions about your business.</p></div><div class="card"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 11a3 3 0 1 0 0-6 3 3 0 0 0 0 6zM3 20c0-6 12-6 12 0M17 8v6M14 11h6"/></svg><h3>Team management<span class="soon">Coming soon</span></h3><p>Staff accounts and roles.</p></div></div></div></section>
+<section class="white" id="how"><div class="w"><h2>How it works</h2><div class="grid"><div class="card"><h3>1. Create an account</h3><p>Sign up with your email.</p></div><div class="card"><h3>2. Set up your business</h3><p>Add your name, logo and currency.</p></div><div class="card"><h3>3. Add products and customers</h3><p>Enter what you sell and who buys.</p></div><div class="card"><h3>4. Manage orders</h3><p>Create invoices while stock updates.</p></div><div class="card"><h3>5. Track performance</h3><p>Check the dashboard and reports.</p></div></div></div></section>
+<section id="solutions"><div class="w"><h2>Built for your kind of business</h2><div class="grid"><div class="card"><h3>Retail shops</h3><p>Stock and daily sales.</p></div><div class="card"><h3>Online sellers</h3><p>Record orders and customers in one place.</p></div><div class="card"><h3>Wholesale</h3><p>Track quantities and unpaid orders.</p></div><div class="card"><h3>Service businesses</h3><p>Keep customers and invoices organised.</p></div></div></div></section>
+<section id="faq"><div class="w"><h2>Questions</h2><details><summary>What is BusinessFlow AI?</summary><p>A web app for managing customers, stock, orders and invoices.</p></details><details><summary>Who can use it?</summary><p>Small and growing businesses.</p></details><details><summary>Can I manage products and customers?</summary><p>Yes, you can add, edit, search and delete them.</p></details><details><summary>Can I generate invoices?</summary><p>Yes. Open an order to print it or save it as a PDF.</p></details><details><summary>Does it work on mobile?</summary><p>It runs in your phone’s browser.</p></details><details><summary>Can I use different currencies?</summary><p>Yes: LKR, USD, EUR, GBP, INR, AED and AUD. Amounts are not converted.</p></details><details><summary>How do I get started?</summary><p>Select Get Started and create an account.</p></details></div></section>
 </main>
-<footer>© 2026 BusinessFlow AI · Intelligent Business Management Platform</footer>
+<footer><div class="w grid"><div><p class="logo">BusinessFlow <b>AI</b></p><p>Grow Smarter. Manage Better.</p></div><div><a href="#features">Features</a><a href="#how">How it works</a><a href="#faq">Help</a></div><div><a href="privacy.html">Privacy Policy</a><a href="terms.html">Terms of Service</a><p>© 2026 BusinessFlow AI</p></div></div></footer>
 </body>
 </html>
