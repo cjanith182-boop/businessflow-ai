@@ -1,0 +1,11 @@
+BusinessFlow AI — Premium UI Upgrade
+====================================
+This update refreshes the visual system across the landing page and app pages.
+- Premium charcoal/navy navigation with champagne-gold accents
+- Ivory/soft-white surfaces, refined typography, responsive layouts
+- Improved cards, forms, buttons, charts, and mobile navigation
+- Existing page markup, JavaScript, Supabase client configuration, and database calls retained
+
+Important:
+This is a front-end visual upgrade only. No database schema or Supabase policies were changed.
+Please test authentication and each CRUD flow in the deployed environment before publishing.
