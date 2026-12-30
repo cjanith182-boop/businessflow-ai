@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Reports | BusinessFlow AI</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;font-family:system-ui,sans-serif;background:#FBF8F2;color:#2F2E2C;padding:20px}
+main{max-width:640px;margin:auto}
+a{color:inherit}
+input,textarea{width:100%;padding:13px;margin-top:10px;border:1px solid #D8CCAE;border-radius:10px;font:1rem system-ui;background:#fff;color:#2F2E2C}
+button{padding:11px 18px;border:1px solid #C6A766;border-radius:30px;background:#FFFDF9;color:#2F2E2C;font-weight:700;margin:10px 8px 0 0}
+button.gold{background:linear-gradient(135deg,#E6D3A3,#C6A766)}
+.card{background:#FFFDF9;border:1px solid #EFE3C6;border-radius:16px;padding:16px;margin-top:12px;overflow-wrap:anywhere}
+.card p{margin:6px 0 0;color:#69655E;white-space:pre-line}
+table{width:100%;border-collapse:collapse}
+td{padding:8px 0;border-top:1px solid #EFE3C6}
+td:last-child{text-align:right}
+.bars{display:flex;gap:2px;align-items:flex-end;height:110px}
+.bars i{flex:1;background:#C6A766;border-radius:3px 3px 0 0;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+@media print{body{background:#fff}a,button,input{display:none}}
+</style>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600&family=Manrope:wght@400;600;700;800&display=swap" rel="stylesheet"><style id="theme">
+body{font-family:Manrope,system-ui,sans-serif;background:radial-gradient(circle at 100% 0,#F3E7C9 0,transparent 45%),#FBF8F2;min-height:100vh}
+h1{font-family:Fraunces,Georgia,serif}
+.card,body>main:has(>#form:not(.card)){box-shadow:0 14px 32px -22px rgba(110,85,30,.55);border-color:#EFE6D0;border-radius:20px}
+a.card{transition:transform .2s}
+a.card:active{transform:scale(.97)}
+input,textarea,select{font-family:inherit}
+input:focus,textarea:focus,select:focus{outline:2px solid #C6A766;outline-offset:1px}
+button{font-family:inherit;cursor:pointer}
+button:active{transform:scale(.97)}
+.stats .card:first-child{background:linear-gradient(135deg,#34322F,#4A4640);color:#FFF8E8;border:0}
+.stats b{font-family:Fraunces,Georgia,serif;font-size:1.8rem}
+</style>
+</head>
+<body>
+<style>
+.menu summary{position:fixed;top:10px;right:10px;z-index:30;list-style:none;font-size:1.5rem;background:#FFFDF9;border:1px solid #C6A766;border-radius:12px;padding:4px 13px;cursor:pointer}
+.menu summary::-webkit-details-marker{display:none}
+.menu nav{position:fixed;top:0;right:0;bottom:0;width:250px;max-width:80%;z-index:20;background:#FFFDF9;border-left:1px solid #C6A766;box-shadow:-12px 0 30px rgba(0,0,0,.15);padding:70px 18px 18px;overflow:auto}
+.menu nav a{display:block;padding:14px 0;border-bottom:1px solid #EFE3C6;color:#2F2E2C;text-decoration:none;font-weight:600}
+main>header{padding-right:56px}
+main{padding-top:36px}
+@media print{.menu{display:none}}
+</style>
+<details class="menu"><summary aria-label="Menu">☰</summary><nav><a href="dashboard.html">🏠 Dashboard</a><a href="profile.html">👤 Business profile</a><a href="customers.html">➕ Add customer</a><a href="products.html">➕ Add product</a><a href="orders.html">🧾 New order / invoices</a><a href="reports.html">📊 Reports</a></nav></details>
+
+<main>
+  <a href="dashboard.html">← Dashboard</a>
+  <h1 id="title">Report</h1>
+  <input id="month" type="month" aria-label="Month">
+  <p id="msg" role="status">Loading…</p>
+  <div class="card"><table id="summary"></table></div>
+  <div class="card"><strong>Sales by day</strong><div class="bars" id="chart"></div><p id="range"></p></div>
+  <div class="card"><strong>Top products</strong><table id="top"></table></div>
+  <div class="card"><strong>Not paid</strong><table id="due"></table></div>
+  <button class="gold" type="button" id="print">Print / Save PDF</button>
+</main>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script>
+<script>
+const db = supabase.createClient(
+  'https://plgmmxjpeipbcwcrwxra.supabase.co',
+  'sb_publishable_JFxhxOCusRnLr8_NGa9aBA_t7L9NtSV'
+);
+const $ = id => document.getElementById(id);
+let cur = 'Rs', orders = [];
+const money = n => cur + ' ' + Number(n).toFixed(2);
+const sum = list => list.reduce((t, o) => t + Number(o.total), 0);
+
+function fill(id, rows) {
+  $(id).replaceChildren(...(rows.length ? rows : [['Nothing yet', '']]).map(r => {
+    const tr = document.createElement('tr');
+    for (const v of r) tr.appendChild(document.createElement('td')).textContent = v;
+    return tr;
+  }));
+}
+
+function render() {
+  const [y, m] = $('month').value.split('-').map(Number);
+  if (!y) return;
+  const list = orders.filter(o => { const d = new Date(o.created_at); return d.getFullYear() === y && d.getMonth() === m - 1; });
+  const paid = list.filter(o => o.paid), due = list.filter(o => !o.paid);
+  fill('summary', [['Total sales', money(sum(list))], ['Orders', list.length], ['Paid', money(sum(paid))], ['Not paid', money(sum(due))]]);
+  const last = new Date(y, m, 0).getDate();
+  const days = Array.from({ length: last }, (_, i) => sum(list.filter(o => new Date(o.created_at).getDate() === i + 1)));
+  const max = Math.max(...days, 1);
+  $('chart').replaceChildren(...days.map((v, i) => {
+    const bar = document.createElement('i');
+    bar.style.height = (v / max * 100) + '%';
+    bar.title = (i + 1) + ': ' + money(v);
+    return bar;
+  }));
+  $('range').textContent = 'Day 1 – ' + last + ' · Best day: ' + money(Math.max(...days));
+  const count = {};
+  list.forEach(o => o.order_items.forEach(i => count[i.name] = (count[i.name] || 0) + i.qty));
+  fill('top', Object.entries(count).sort((a, b) => b[1] - a[1]).slice(0, 5).map(([n, q]) => [n, q + ' sold']));
+  fill('due', due.map(o => ['#' + o.invoice_no + ' ' + o.customer_name, money(o.total)]));
+}
+
+$('month').oninput = render;
+$('print').onclick = () => print();
+
+(async () => {
+  const { data: { session } } = await db.auth.getSession();
+  if (!session) return location.replace('auth.html');
+  const [biz, o] = await Promise.all([
+    db.from('businesses').select('name,currency').single(),
+    db.from('orders').select('invoice_no,customer_name,total,paid,created_at,order_items(name,qty)').eq('cancelled', false)
+  ]);
+  if (biz.error || o.error) { $('msg').textContent = 'Could not load. Refresh the page.'; return; }
+  cur = ({LKR:'Rs',USD:'$',EUR:'€',GBP:'£',INR:'₹',AED:'AED',AUD:'A$'})[biz.data.currency];
+  orders = o.data;
+  $('title').textContent = biz.data.name + ' · Report';
+  const now = new Date();
+  $('month').value = now.getFullYear() + '-' + String(now.getMonth() + 1).padStart(2, '0');
+  $('msg').textContent = '';
+  render();
+})();
+</script>
+</body>
+</html>
