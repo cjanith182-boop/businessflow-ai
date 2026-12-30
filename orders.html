@@ -50,8 +50,9 @@ const db = supabase.createClient(
   'sb_publishable_JFxhxOCusRnLr8_NGa9aBA_t7L9NtSV'
 );
 const $ = id => document.getElementById(id);
-const rs = n => 'Rs ' + Number(n).toFixed(2);
-let shop, products = [], cart = [];
+let cur = 'Rs';
+const rs = n => cur + ' ' + Number(n).toFixed(2);
+let shop, info = {}, products = [], cart = [];
 
 function el(tag, text, parent) {
   const e = document.createElement(tag);
@@ -87,7 +88,9 @@ $('add').onclick = () => {
 function invoice(o) {
   const box = $('invoice');
   box.replaceChildren();
+  if (info.logo_url) { const img = el('img', '', box); img.src = info.logo_url; img.alt = ''; img.width = 80; }
   el('h1', shop, box);
+  for (const line of [info.address, info.phone]) if (line) el('p', line, box);
   el('p', 'Invoice #' + o.invoice_no + ' · ' + new Date(o.created_at).toLocaleDateString(), box);
   el('p', 'Customer: ' + o.customer_name, box);
   const table = el('table', '', box);
@@ -97,7 +100,7 @@ function invoice(o) {
     el('td', rs(i.price * i.qty), tr);
   }
   el('h2', 'Total: ' + rs(o.total), box);
-  el('p', o.paid ? 'PAID' : 'NOT PAID', box);
+  el('p', o.cancelled ? 'CANCELLED' : o.paid ? 'PAID' : 'NOT PAID', box);
   el('button', 'Print / Save PDF', box).onclick = () => print();
   el('button', 'Back', box).onclick = () => document.body.classList.remove('viewing');
   document.body.classList.add('viewing');
@@ -120,11 +123,17 @@ async function load() {
     const card = el('div', '', $('list'));
     card.className = 'card';
     el('strong', '#' + order.invoice_no + ' · ' + order.customer_name, card);
-    el('p', rs(order.total) + ' · ' + (order.paid ? 'Paid' : 'Not paid'), card);
+    el('p', rs(order.total) + ' · ' + (order.cancelled ? 'Cancelled' : order.paid ? 'Paid' : 'Not paid'), card);
     el('button', 'Invoice', card).onclick = () => invoice(order);
+    if (order.cancelled) continue;
     el('button', order.paid ? 'Mark not paid' : 'Mark paid', card).onclick = async () => {
       const { error } = await db.from('orders').update({ paid: !order.paid }).eq('id', order.id);
       if (error) $('msg').textContent = 'Could not update. Try again.'; else load();
+    };
+    el('button', 'Cancel order', card).onclick = async () => {
+      if (!confirm('Cancel order #' + order.invoice_no + '? Stock will be returned.')) return;
+      const { error } = await db.rpc('cancel_order', { p_order: order.id });
+      if (error) $('msg').textContent = error.message; else { cart = []; renderCart(); load(); }
     };
   }
 }
@@ -147,9 +156,11 @@ $('form').onsubmit = async e => {
 (async () => {
   const { data: { session } } = await db.auth.getSession();
   if (!session) return location.replace('auth.html');
-  const { data, error } = await db.from('businesses').select('name').single();
+  const { data, error } = await db.from('businesses').select('name,currency,phone,address,logo_url').single();
   if (error) { $('msg').textContent = 'Could not load your business. Refresh the page.'; return; }
   shop = data.name;
+  info = data;
+  cur = ({LKR:'Rs',USD:'$',EUR:'€',GBP:'£',INR:'₹',AED:'AED',AUD:'A$'})[data.currency];
   load();
 })();
 </script>
