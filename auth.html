@@ -40,6 +40,7 @@ button:active{transform:scale(.97)}
     <label for="pass">Password (8+ characters)</label><input id="pass" type="password" minlength="8" autocomplete="new-password" required>
     <button id="submit">Sign up</button>
   </form>
+  <button id="google" type="button" hidden style="background:#fff;border:1px solid #D8CCAE">Continue with Google</button>
   <button class="plain" id="switch" type="button">I already have an account</button>
   <div id="account" hidden>
     <p id="welcome"></p>
@@ -48,7 +49,7 @@ button:active{transform:scale(.97)}
   <p id="msg" role="status"></p>
 </main>
 
-<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script>
+<script onerror="document.body.insertAdjacentHTML('afterbegin','<p role=alert>Could not load. Check your internet and refresh.</p>')" src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script>
 <script>
 const db = supabase.createClient(
   'https://plgmmxjpeipbcwcrwxra.supabase.co',
@@ -97,6 +98,15 @@ $('form').onsubmit = async e => {
   }
   $('submit').disabled = false;
 };
+
+$('google').onclick = async () => {
+  const { error } = await db.auth.signInWithOAuth({ provider: 'google', options: { redirectTo: location.origin + location.pathname } });
+  if (error) $('msg').textContent = error.message;
+};
+fetch('https://plgmmxjpeipbcwcrwxra.supabase.co/auth/v1/settings', { headers: { apikey: 'sb_publishable_JFxhxOCusRnLr8_NGa9aBA_t7L9NtSV' } })
+  .then(r => r.json())
+  .then(x => { $('google').hidden = !x.external.google; })
+  .catch(() => {});
 
 db.auth.onAuthStateChange((event, session) => show(session));
 </script>

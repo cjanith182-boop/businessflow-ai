@@ -84,7 +84,7 @@ main{margin:0 auto}
   <div id="list"></div>
 </main>
 <div id="invoice"></div>
-<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script>
+<script onerror="document.body.insertAdjacentHTML('afterbegin','<p role=alert>Could not load. Check your internet and refresh.</p>')" src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script>
 <script>
 const db = supabase.createClient(
   'https://plgmmxjpeipbcwcrwxra.supabase.co',

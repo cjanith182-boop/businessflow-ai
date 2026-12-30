@@ -88,7 +88,7 @@ main .card.dark{background:linear-gradient(160deg,#17150F,#2C2416);border:0;colo
     <section class="card"><h2>🏆 Top products</h2><div id="top"></div></section>
   </div>
 </main>
-<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script>
+<script onerror="document.body.insertAdjacentHTML('afterbegin','<p role=alert>Could not load. Check your internet and refresh.</p>')" src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script>
 <script>
 const db = supabase.createClient(
   'https://plgmmxjpeipbcwcrwxra.supabase.co',
@@ -103,6 +103,17 @@ const daysAgo = n => { const d = new Date(); d.setDate(d.getDate() - n); return 
 const onDay = date => orders.filter(o => new Date(o.created_at).toDateString() === date.toDateString());
 const low = () => products.filter(p => p.stock <= p.low_stock);
 const unpaid = () => orders.filter(o => !o.paid);
+
+async function allOrders(columns) {
+  let rows = [];
+  for (let from = 0; ; from += 1000) {
+    const { data, error } = await db.from('orders').select(columns).eq('cancelled', false)
+      .order('created_at', { ascending: false }).order('id').range(from, from + 999);
+    if (error) return { error };
+    rows = rows.concat(data);
+    if (data.length < 1000) return { data: rows };
+  }
+}
 
 function sold() {
   const count = {};
@@ -180,7 +191,7 @@ $('currency').onchange = async () => {
   if (!session) return location.replace('auth.html');
   const [biz, o, p, c] = await Promise.all([
     db.from('businesses').select('id,name,currency').single(),
-    db.from('orders').select('invoice_no,customer_name,total,paid,created_at,order_items(name,qty)').eq('cancelled', false).order('created_at', { ascending: false }),
+    allOrders('invoice_no,customer_name,total,paid,created_at,order_items(name,qty)'),
     db.from('products').select('name,stock,low_stock'),
     db.from('customers').select('id', { count: 'exact', head: true })
   ]);

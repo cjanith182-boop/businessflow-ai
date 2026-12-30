@@ -76,7 +76,7 @@ main{margin:0 auto}
   <input id="search" type="search" placeholder="Search products" aria-label="Search">
   <div id="list"></div>
 </main>
-<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script>
+<script onerror="document.body.insertAdjacentHTML('afterbegin','<p role=alert>Could not load. Check your internet and refresh.</p>')" src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script>
 <script>
 const db = supabase.createClient(
   'https://plgmmxjpeipbcwcrwxra.supabase.co',
@@ -85,6 +85,7 @@ const db = supabase.createClient(
 const $ = id => document.getElementById(id);
 let cur = 'Rs', businessId, rows = [], editing = null;
 
+let oldStock = 0;
 function el(tag, text, parent) {
   const e = document.createElement(tag);
   e.textContent = text;
@@ -112,6 +113,7 @@ function render() {
     if (c.stock <= c.low_stock) el('p', c.stock === 0 ? 'Out of stock' : 'Low stock', card).className = 'low';
     el('button', 'Edit', card).onclick = () => {
       editing = c.id;
+      oldStock = c.stock;
       $('name').value = c.name;
       $('price').value = c.price;
       $('stock').value = c.stock;
@@ -144,9 +146,23 @@ $('form').onsubmit = async e => {
   const item = { name: $('name').value.trim(), price: Number($('price').value), stock: Number($('stock').value), low_stock: Number($('low').value) };
   if (!item.name || !businessId) return;
   $('save').disabled = true;
-  const { error } = editing
-    ? await db.from('products').update(item).eq('id', editing)
-    : await db.from('products').insert({ ...item, business_id: businessId });
+  let error;
+  if (!editing) ({ error } = await db.from('products').insert({ ...item, business_id: businessId }));
+  else {
+    const changed = item.stock !== oldStock;
+    if (!changed) delete item.stock;
+    let query = db.from('products').update(item).eq('id', editing);
+    if (changed) query = query.eq('stock', oldStock);
+    const result = await query.select('id');
+    error = result.error;
+    if (!error && !result.data.length) {
+      $('save').disabled = false;
+      reset();
+      await load();
+      $('msg').textContent = 'Stock changed while you were editing. Tap Edit and try again.';
+      return;
+    }
+  }
   $('save').disabled = false;
   if (error) { $('msg').textContent = 'Could not save. Try again.'; return; }
   reset();

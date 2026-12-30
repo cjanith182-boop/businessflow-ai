@@ -75,7 +75,7 @@ main{margin:0 auto}
   <div class="card"><strong>Not paid</strong><table id="due"></table></div>
   <button class="gold" type="button" id="print">Print / Save PDF</button>
 </main>
-<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script>
+<script onerror="document.body.insertAdjacentHTML('afterbegin','<p role=alert>Could not load. Check your internet and refresh.</p>')" src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script>
 <script>
 const db = supabase.createClient(
   'https://plgmmxjpeipbcwcrwxra.supabase.co',
@@ -85,6 +85,17 @@ const $ = id => document.getElementById(id);
 let cur = 'Rs', orders = [];
 const money = n => cur + ' ' + Number(n).toFixed(2);
 const sum = list => list.reduce((t, o) => t + Number(o.total), 0);
+
+async function allOrders(columns) {
+  let rows = [];
+  for (let from = 0; ; from += 1000) {
+    const { data, error } = await db.from('orders').select(columns).eq('cancelled', false)
+      .order('created_at', { ascending: false }).order('id').range(from, from + 999);
+    if (error) return { error };
+    rows = rows.concat(data);
+    if (data.length < 1000) return { data: rows };
+  }
+}
 
 function fill(id, rows) {
   $(id).replaceChildren(...(rows.length ? rows : [['Nothing yet', '']]).map(r => {
@@ -124,7 +135,7 @@ $('print').onclick = () => print();
   if (!session) return location.replace('auth.html');
   const [biz, o] = await Promise.all([
     db.from('businesses').select('name,currency').single(),
-    db.from('orders').select('invoice_no,customer_name,total,paid,created_at,order_items(name,qty)').eq('cancelled', false)
+    allOrders('invoice_no,customer_name,total,paid,created_at,order_items(name,qty)')
   ]);
   if (biz.error || o.error) { $('msg').textContent = 'Could not load. Refresh the page.'; return; }
   cur = ({LKR:'Rs',USD:'$',EUR:'€',GBP:'£',INR:'₹',AED:'AED',AUD:'A$'})[biz.data.currency];
