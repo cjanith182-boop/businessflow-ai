@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Products | BusinessFlow AI</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;font-family:system-ui,sans-serif;background:#FBF8F2;color:#2F2E2C;padding:20px}
+main{max-width:640px;margin:auto}
+a{color:inherit}
+input,textarea{width:100%;padding:13px;margin-top:10px;border:1px solid #D8CCAE;border-radius:10px;font:1rem system-ui;background:#fff;color:#2F2E2C}
+button{padding:11px 18px;border:1px solid #C6A766;border-radius:30px;background:#FFFDF9;color:#2F2E2C;font-weight:700;margin:10px 8px 0 0}
+button.gold{background:linear-gradient(135deg,#E6D3A3,#C6A766)}
+.card{background:#FFFDF9;border:1px solid #EFE3C6;border-radius:16px;padding:16px;margin-top:12px;overflow-wrap:anywhere}
+label{display:block;margin-top:12px;font-weight:600}
+.low{color:#A33A2A;font-weight:700}
+.card p{margin:6px 0 0;color:#69655E;white-space:pre-line}
+</style>
+</head>
+<body>
+<main>
+  <a href="dashboard.html">← Dashboard</a>
+  <h1>Products &amp; stock</h1>
+  <form class="card" id="form">
+    <strong id="formTitle">Add product</strong>
+    <label>Name<input id="name" required></label>
+    <label>Price (Rs)<input id="price" type="number" min="0" step="0.01" inputmode="decimal" required></label>
+    <label>Stock quantity<input id="stock" type="number" min="0" step="1" inputmode="numeric" required></label>
+    <label>Warn me when stock is at or below<input id="low" type="number" min="0" step="1" value="5" required></label>
+    <button class="gold" id="save">Save</button>
+    <button type="button" id="cancel" hidden>Cancel</button>
+  </form>
+  <p id="msg" role="status">Loading…</p>
+  <input id="search" type="search" placeholder="Search products" aria-label="Search">
+  <div id="list"></div>
+</main>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script>
+<script>
+const db = supabase.createClient(
+  'https://plgmmxjpeipbcwcrwxra.supabase.co',
+  'sb_publishable_JFxhxOCusRnLr8_NGa9aBA_t7L9NtSV'
+);
+const $ = id => document.getElementById(id);
+let businessId, rows = [], editing = null;
+
+function el(tag, text, parent) {
+  const e = document.createElement(tag);
+  e.textContent = text;
+  parent.append(e);
+  return e;
+}
+
+function reset() {
+  editing = null;
+  $('form').reset();
+  $('formTitle').textContent = 'Add product';
+  $('cancel').hidden = true;
+}
+
+function render() {
+  const q = $('search').value.toLowerCase();
+  $('list').replaceChildren();
+  const found = rows.filter(c => c.name.toLowerCase().includes(q));
+  if (!found.length) el('p', rows.length ? 'No match.' : 'No products yet.', $('list'));
+  for (const c of found) {
+    const card = el('div', '', $('list'));
+    card.className = 'card';
+    el('strong', c.name, card);
+    el('p', 'Rs ' + Number(c.price).toFixed(2) + ' · Stock: ' + c.stock, card);
+    if (c.stock <= c.low_stock) el('p', c.stock === 0 ? 'Out of stock' : 'Low stock', card).className = 'low';
+    el('button', 'Edit', card).onclick = () => {
+      editing = c.id;
+      $('name').value = c.name;
+      $('price').value = c.price;
+      $('stock').value = c.stock;
+      $('low').value = c.low_stock;
+      $('formTitle').textContent = 'Edit product';
+      $('cancel').hidden = false;
+      $('form').scrollIntoView();
+    };
+    const del = el('button', 'Delete', card);
+    del.onclick = async () => {
+      if (!confirm('Delete ' + c.name + '?')) return;
+      const { error } = await db.from('products').delete().eq('id', c.id);
+      if (error) { $('msg').textContent = 'Could not delete. Try again.'; return; }
+      if (editing === c.id) reset();
+      load();
+    };
+  }
+}
+
+async function load() {
+  const { data, error } = await db.from('products').select('*').order('created_at', { ascending: false });
+  if (error) { $('msg').textContent = 'Could not load products. Refresh the page.'; return; }
+  rows = data;
+  $('msg').textContent = rows.length + ' product(s)';
+  render();
+}
+
+$('form').onsubmit = async e => {
+  e.preventDefault();
+  const item = { name: $('name').value.trim(), price: Number($('price').value), stock: Number($('stock').value), low_stock: Number($('low').value) };
+  if (!item.name || !businessId) return;
+  $('save').disabled = true;
+  const { error } = editing
+    ? await db.from('products').update(item).eq('id', editing)
+    : await db.from('products').insert({ ...item, business_id: businessId });
+  $('save').disabled = false;
+  if (error) { $('msg').textContent = 'Could not save. Try again.'; return; }
+  reset();
+  load();
+};
+$('cancel').onclick = reset;
+$('search').oninput = render;
+
+(async () => {
+  const { data: { session } } = await db.auth.getSession();
+  if (!session) return location.replace('auth.html');
+  const { data, error } = await db.from('businesses').select('id').single();
+  if (error) { $('msg').textContent = 'Could not load your business. Refresh the page.'; return; }
+  businessId = data.id;
+  load();
+})();
+</script>
+</body>
+</html>
